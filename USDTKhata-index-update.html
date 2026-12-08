@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1020">
+<title>USDT Khata</title>
+<style>
+:root {
+  --bg:#0B1020; --panel:#151E33; --panel2:#202B49;
+  --gold:#E8C477; --gold2:#FFE0A0; --text:#F7F8FF;
+  --muted:#A6B0CA; --green:#55E0C0; --red:#FF829A;
+  --line:#34415F;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:20px 15px 40px;
+  color:var(--text); font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at top left,#30245a 0%,transparent 40%),
+    radial-gradient(ellipse at top right,#123b50 0%,transparent 35%),
+    var(--bg);
+}
+.app{max-width:620px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:5px 0 24px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#FFE3A5,#C99A4D);color:#17130c;
+  font-size:25px;font-weight:bold;box-shadow:0 5px 18px #D3A95535
+}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.tag{font-size:10px;color:var(--gold2);border:1px solid #80683c;padding:6px 9px;border-radius:20px}
+.hero{
+  background:linear-gradient(135deg,#30275A,#172C4B 55%,#163D43);
+  border:1px solid #66568D;border-radius:23px;padding:23px;
+  box-shadow:0 15px 40px #0007;margin-bottom:15px;
+}
+.eyebrow{font-size:12px;color:#c4cde0}
+.total{font-size:35px;font-weight:750;margin:12px 0 5px;letter-spacing:-1px;overflow-wrap:anywhere}
+.currency{font-size:14px;color:var(--gold2);font-weight:600}
+.hero-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:8px}
+.small-note{font-size:11px;color:#aeb7c6}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.wallet{
+  background:linear-gradient(145deg,#1D2945,#121B2F);
+  border:1px solid #3B4B70;border-radius:17px;padding:16px;min-width:0
+}
+.wallet-name{font-size:12px;color:var(--muted)}
+.wallet-amount{font-size:19px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere}
+.wallet-symbol{color:var(--gold);font-size:16px;margin-right:5px}
+.owner-panel{background:linear-gradient(145deg,#19243B,#121A2C);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 22px;box-shadow:0 8px 24px #0003}
+.owner-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #34415F;font-size:13px}
+.owner-row:last-child{border-bottom:0}.owner-name{overflow-wrap:anywhere;color:#dce4f6}.owner-amount{font-weight:bold;white-space:nowrap;color:var(--gold2)}
+.owner-help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
+h2{font-size:16px;margin:0}
+.muted{font-size:11px;color:var(--muted)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.primary{
+  background:linear-gradient(135deg,#FFE3A5,#C99A4D);color:#1a160f;
+  border:0;border-radius:12px;padding:12px 16px;font-weight:bold;
+  box-shadow:0 5px 18px #D3A95535
+}
+.secondary{
+  background:#25314D;color:var(--text);border:1px solid #465576;
+  border-radius:11px;padding:10px 13px
+}
+.form-card,.filter-card{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px;
+  box-shadow:0 8px 24px #0003
+}
+.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.type-btn{
+  padding:12px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);font-weight:bold
+}
+.type-btn.active.credit{background:#123E39;color:#65E7C5;border-color:#286e59}
+.type-btn.active.debit{background:#482638;color:#FF9BAF;border-color:#81404e}
+.field{margin:12px 0}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+input,select,textarea{
+  width:100%;background:#10192C;color:#fff;border:1px solid #3B4967;
+  border-radius:10px;padding:12px;outline:none;font-size:14px
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:75px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-actions{display:flex;gap:9px;margin-top:15px}
+.form-actions button{flex:1}
+.hidden{display:none!important}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.filters input{grid-column:1/-1}
+.transaction{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:13px;
+  box-shadow:0 8px 24px #0003
+}
+.tx-top{display:flex;justify-content:space-between;gap:10px}
+.tx-person{font-size:14px;font-weight:bold;overflow-wrap:anywhere}
+.tx-meta{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.tx-amount{font-size:16px;font-weight:bold;white-space:nowrap}
+.credit-text{color:var(--green)}
+.debit-text{color:var(--red)}
+.pill{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  font-size:10px;font-weight:bold;margin-top:9px
+}
+.pill.credit{background:#123E39;color:#65E7C5}
+.pill.debit{background:#482638;color:#FF9BAF}
+.tx-notes{font-size:12px;color:#c0c7d3;margin-top:9px;overflow-wrap:anywhere}
+.row-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.action-menu{position:relative}
+.action-menu summary{
+  list-style:none;cursor:pointer;width:40px;height:36px;display:grid;place-items:center;
+  border:1px solid #465576;border-radius:10px;color:#A6B0CA;background:#25314D;font-size:22px
+}
+.action-menu summary::-webkit-details-marker{display:none}
+.menu-pop{
+  position:absolute;right:0;top:42px;z-index:10;width:185px;padding:6px;
+  background:#202D49;border:1px solid #536486;border-radius:12px;
+  box-shadow:0 10px 30px #0009
+}
+.menu-pop button{
+  display:block;width:100%;padding:12px;text-align:left;background:transparent;
+  border:0;border-radius:8px;color:#f4f5f8;font-size:13px
+}
+.menu-pop button:active{background:#303b50}
+.menu-pop .menu-delete{color:#ff9aa5;border-top:1px solid #39465c;border-radius:0 0 8px 8px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
+.backup-card{background:linear-gradient(145deg,#19243B,#121A2C);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0 15px;box-shadow:0 8px 24px #0003}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.backup-help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.backup-settings{margin:26px 0 12px;border-top:1px solid var(--line);padding-top:12px}
+.backup-settings>summary{color:var(--muted);font-size:12px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 2px}
+.backup-settings>summary::-webkit-details-marker{display:none}
+.backup-settings>summary:after{content:"＋";margin-left:auto;color:var(--muted)}
+.backup-settings[open]>summary:after{content:"−"}
+.backup-settings .backup-card{margin:10px 0 0}
+.footer{text-align:center;color:#7e8aa4;font-size:10px;margin-top:28px;line-height:1.6}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+\n</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">₮</div>
+    <div><h1>USDT Khata</h1><div class="sub">Your personal digital ledger</div></div>
+  </div>
+  <div class="tag">PREMIUM</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">TOTAL AVAILABLE BALANCE</div>
+  <div class="total"><span id="total">0.00</span> <span class="currency">USDT</span></div>
+  <div class="hero-bottom">
+    <span class="small-note">Combined wallet balance</span>
+    <span class="small-note">● Personal ledger</span>
+  </div>
+</section>
+
+<div class="wallets">
+  <div class="wallet">
+    <div class="wallet-name"><span class="wallet-symbol">◈</span> Trust Wallet</div>
+    <div class="wallet-amount"><span id="trust">0.00</span> <span class="muted">USDT</span></div>
+  </div>
+  <div class="wallet">
+    <div class="wallet-name"><span class="wallet-symbol">◈</span> Binance</div>
+    <div class="wallet-amount"><span id="binance">0.00</span> <span class="muted">USDT</span></div>
+  </div>
+</div>
+
+<section class="owner-panel">
+  <div class="section-head" style="margin:0 0 5px"><div><h2>Balance by owner / source</h2><div class="muted">Credits minus debits assigned to each owner</div></div></div>
+  <div id="ownerBalances"><div class="empty" style="padding:14px 0">No owner balances yet.</div></div>
+  <div class="owner-help">Credit is assigned to the source/person name. For every debit, select whose funds are being spent. Older debits without an owner appear under Unassigned until corrected.</div>
+</section>
+
+<div class="section-head">
+  <div><h2 id="formTitle">New transaction</h2><div class="muted">Record your money movement</div></div>
+  <button class="secondary" id="closeForm" onclick="resetForm()" style="display:none">Cancel</button>
+</div>
+
+<section class="form-card" id="formCard">
+  <div class="type-switch">
+    <button class="type-btn active credit" id="creditBtn" onclick="setType('Credit')">＋ Credit</button>
+    <button class="type-btn" id="debitBtn" onclick="setType('Debit')">− Debit</button>
+  </div>
+  <div class="two">
+    <div class="field"><label>WALLET</label><select id="wallet"><option>Trust Wallet</option><option>Binance</option></select></div>
+    <div class="field"><label>AMOUNT (USDT)</label><input id="amount" type="number" min="0.000001" step="any" placeholder="0.00"></div>
+  </div>
+  <div class="field"><label id="categoryLabel">SOURCE / CATEGORY</label>
+    <select id="category">
+      <option>Friend</option><option>Payout</option><option>Affiliate commission</option>
+      <option>Personal funds</option><option>Business payment</option><option>Other</option>
+    </select>
+  </div>
+  <div class="field"><label id="personLabel">SOURCE / PERSON NAME</label><input id="person" type="text" placeholder="e.g. Harshad"></div>
+  <div class="field hidden" id="ownerField"><label>WHOSE FUNDS ARE YOU SPENDING? *</label><input id="fundOwner" type="text" list="ownerOptions" placeholder="Choose or type owner name"><datalist id="ownerOptions"></datalist></div>
+  <div class="two">
+    <div class="field"><label>DATE</label><input id="date" type="date"></div>
+    <div class="field"><label>TRANSACTION ID (OPTIONAL)</label><input id="txid" type="text" placeholder="Reference ID"></div>
+  </div>
+  <div class="field"><label>NOTES</label><textarea id="notes" placeholder="Add transaction details..."></textarea></div>
+  <div class="form-actions">
+    <button class="primary" id="saveBtn" onclick="saveTransaction()">Save transaction</button>
+    <button class="secondary" onclick="resetForm()">Clear</button>
+  </div>
+</section>
+
+<div class="section-head">
+  <div><h2>Transaction history</h2><div class="muted" id="count">0 transactions</div></div>
+</div>
+<section class="filter-card">
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search person, notes, ID..." oninput="render()">
+    <select id="filterType" onchange="render()"><option value="All">All types</option><option value="Credit">Credit only</option><option value="Debit">Debit only</option></select>
+    <select id="filterWallet" onchange="render()"><option value="All">All wallets</option><option>Trust Wallet</option><option>Binance</option></select>
+  </div>
+</section>
+<div id="history"></div>
+
+<details class="backup-settings">
+  <summary>⚙ Data safety &amp; backup</summary>
+  <div class="backup-card">
+    <div><h2>Backup &amp; restore</h2><div class="muted">Save a copy of your ledger or restore it later</div></div>
+    <div class="backup-actions">
+      <button class="secondary" type="button" onclick="exportBackup()">↓ Export backup</button>
+      <button class="secondary" type="button" onclick="document.getElementById('backupFile').click()">↑ Restore backup</button>
+    </div>
+    <input id="backupFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+    <div class="backup-help">Backup contains your transaction records. Keep the file somewhere private and safe.</div>
+  </div>
+</details>
+<div class="footer">USDT KHATA • Records are stored in this app's local browser storage.<br>Export or back up important records regularly.</div>
+</div>
+
+<script>
+let transactions = [];
+let currentType = "Credit";
+let editingIndex = -1;
+
+function loadTransactions(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("usdtKhata") || "[]");
+    transactions = Array.isArray(saved) ? saved : [];
+  }catch(e){
+    transactions = [];
+    alert("Saved data could not be read. Please keep any previous backup safe.");
+  }
+}
+function persist(){ localStorage.setItem("usdtKhata", JSON.stringify(transactions)); }
+function exportBackup(){
+  const backup={app:"USDT Khata",version:1,exportedAt:new Date().toISOString(),transactions};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="USDT-Khata-Backup-"+today()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  alert("Backup exported. Keep the JSON file somewhere safe.");
+}
+function importBackup(event){
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||""));
+      const incoming=Array.isArray(parsed)?parsed:parsed&&Array.isArray(parsed.transactions)?parsed.transactions:null;
+      if(!incoming)throw new Error("This file is not a valid USDT Khata backup.");
+      const valid=incoming.every(t=>t&&typeof t==="object"&&["Credit","Debit"].includes(t.type)&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0);
+      if(!valid)throw new Error("The backup contains an invalid transaction. Nothing was changed.");
+      if(!confirm("Restore "+incoming.length+" transaction(s)? This will replace the transactions currently stored in this app."))return;
+      transactions=incoming.map(t=>({
+        type:t.type,amount:Number(t.amount),wallet:t.wallet==="Binance"?"Binance":"Trust Wallet",
+        category:String(t.category||"Other"),person:String(t.person||""),fundOwner:String(t.fundOwner||""),notes:String(t.notes||""),
+        date:String(t.date||today()),txid:String(t.txid||"")
+      }));
+      persist();resetForm();render();
+      alert("Backup restored successfully.");
+    }catch(error){alert(error.message||"Could not read this backup file.");}
+    finally{event.target.value="";}
+  };
+  reader.onerror=()=>{alert("Could not read the selected file.");event.target.value="";};
+  reader.readAsText(file);
+}
+function money(value){ return (Number(value) || 0).toFixed(2); }
+function today(){
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function setType(type){
+  currentType = type;
+  document.getElementById("creditBtn").className = "type-btn " + (type==="Credit"?"active credit":"");
+  document.getElementById("debitBtn").className = "type-btn " + (type==="Debit"?"active debit":"");
+  document.getElementById("categoryLabel").innerText = type==="Credit"?"SOURCE / CATEGORY":"PURPOSE / CATEGORY";
+  document.getElementById("personLabel").innerText = type==="Credit"?"SOURCE / PERSON NAME":"RECIPIENT / REFERENCE (OPTIONAL)";
+  document.getElementById("person").placeholder = type==="Credit"?"e.g. Harshad or Personal funds":"e.g. Payment recipient";
+  document.getElementById("ownerField").classList.toggle("hidden",type!=="Debit");
+  document.getElementById("fundOwner").required = type==="Debit";
+  document.getElementById("category").innerHTML = type==="Credit"
+    ? `<option>Friend</option><option>Payout</option><option>Affiliate commission</option><option>Personal funds</option><option>Business payment</option><option>Other</option>`
+    : `<option>Sent to friend</option><option>Personal use / payment</option><option>Investment</option><option>Returned money</option><option>Other</option>`;
+}
+function resetForm(){
+  editingIndex=-1;
+  document.getElementById("wallet").value="Trust Wallet";
+  document.getElementById("amount").value="";
+  document.getElementById("person").value="";
+  document.getElementById("fundOwner").value="";
+  document.getElementById("notes").value="";
+  document.getElementById("txid").value="";
+  document.getElementById("date").value=today();
+  document.getElementById("formTitle").innerText="New transaction";
+  document.getElementById("saveBtn").innerText="Save transaction";
+  document.getElementById("closeForm").style.display="none";
+  setType("Credit");
+}
+function saveTransaction(){
+  const amount=Number(document.getElementById("amount").value);
+  if(!Number.isFinite(amount)||amount<=0){alert("Please enter a valid amount greater than zero.");return;}
+  const fundOwner=document.getElementById("fundOwner").value.trim();
+  if(currentType==="Debit"&&!fundOwner){alert("Please enter whose funds you are spending.");return;}
+  const entry={
+    type:currentType,amount:amount,
+    fundOwner:currentType==="Debit"?fundOwner:"",
+    wallet:document.getElementById("wallet").value,
+    category:document.getElementById("category").value,
+    person:document.getElementById("person").value.trim(),
+    notes:document.getElementById("notes").value.trim(),
+    date:document.getElementById("date").value||today(),
+    txid:document.getElementById("txid").value.trim()
+  };
+  if(editingIndex>=0){transactions[editingIndex]=entry;}else{transactions.unshift(entry);}
+  persist();resetForm();render();
+}
+function editTransaction(index){
+  const t=transactions[index];if(!t)return;
+  editingIndex=index;setType(t.type==="Debit"?"Debit":"Credit");
+  document.getElementById("wallet").value=t.wallet||"Trust Wallet";
+  document.getElementById("amount").value=t.amount;
+  document.getElementById("category").value=t.category||"Other";
+  document.getElementById("person").value=t.person||"";
+  document.getElementById("fundOwner").value=t.fundOwner||"";
+  document.getElementById("notes").value=t.notes||"";
+  document.getElementById("date").value=t.date||today();
+  document.getElementById("txid").value=t.txid||"";
+  document.getElementById("formTitle").innerText="Edit transaction";
+  document.getElementById("saveBtn").innerText="Update transaction";
+  document.getElementById("closeForm").style.display="block";
+  document.getElementById("formCard").scrollIntoView({behavior:"smooth"});
+  closeMenus();
+}
+function deleteTransaction(index){
+  if(!transactions[index])return;
+  if(!confirm("Delete this transaction permanently? Your wallet balances will be recalculated."))return;
+  transactions.splice(index,1);persist();
+  if(editingIndex===index)resetForm();else if(editingIndex>index)editingIndex--;
+  render();
+}
+function closeMenus(){
+  document.querySelectorAll(".action-menu[open]").forEach(menu=>menu.removeAttribute("open"));
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+  const balances={"Trust Wallet":0,"Binance":0};
+  transactions.forEach(t=>{
+    const wallet=t.wallet||"Trust Wallet";
+    if(!(wallet in balances))return;
+    const amount=Number(t.amount)||0;
+    balances[wallet]+=t.type==="Credit"?amount:-amount;
+  });
+  document.getElementById("total").innerText=money(balances["Trust Wallet"]+balances["Binance"]);
+  document.getElementById("trust").innerText=money(balances["Trust Wallet"]);
+  document.getElementById("binance").innerText=money(balances["Binance"]);
+
+  const owners={};
+  transactions.forEach(t=>{
+    const owner=(t.type==="Credit"?(t.person||t.category||"Unassigned"): (t.fundOwner||"Unassigned / older debit")).trim()||"Unassigned";
+    owners[owner]=(owners[owner]||0)+(t.type==="Credit"?1:-1)*(Number(t.amount)||0);
+  });
+  const ownerNames=Object.keys(owners).sort((a,b)=>a.localeCompare(b));
+  document.getElementById("ownerBalances").innerHTML=ownerNames.length?ownerNames.map(name=>`<div class="owner-row"><span class="owner-name">${escapeHTML(name)}</span><span class="owner-amount">${money(owners[name])} USDT</span></div>`).join(""):`<div class="empty" style="padding:14px 0">No owner balances yet.</div>`;
+  document.getElementById("ownerOptions").innerHTML=ownerNames.filter(n=>!n.startsWith("Unassigned")).map(n=>`<option value="${escapeHTML(n)}"></option>`).join("");
+
+  const query=document.getElementById("search").value.toLowerCase();
+  const typeFilter=document.getElementById("filterType").value;
+  const walletFilter=document.getElementById("filterWallet").value;
+  const filtered=transactions.map((t,index)=>({t,index})).filter(({t})=>{
+    const searchable=[t.person,t.category,t.notes,t.wallet,t.txid,t.date,t.type].join(" ").toLowerCase();
+    return searchable.includes(query)&&(typeFilter==="All"||t.type===typeFilter)&&(walletFilter==="All"||t.wallet===walletFilter);
+  });
+  document.getElementById("count").innerText=filtered.length+(filtered.length===1?" transaction":" transactions");
+  const history=document.getElementById("history");
+  if(filtered.length===0){history.innerHTML=`<div class="empty">No transactions found.<br><br>Your transaction history will appear here.</div>`;return;}
+  history.innerHTML=filtered.map(({t,index})=>{
+    const isCredit=t.type==="Credit";
+    return `<article class="transaction">
+      <div class="tx-top">
+        <div><div class="tx-person">${escapeHTML(t.person||t.category||"Transaction")}</div>
+        <div class="tx-meta">${escapeHTML(t.wallet||"")} · ${escapeHTML(t.date||"")}</div></div>
+        <div class="tx-amount ${isCredit?"credit-text":"debit-text"}">${isCredit?"+":"−"}${money(t.amount)} USDT</div>
+      </div>
+      <span class="pill ${isCredit?"credit":"debit"}">${escapeHTML(t.type)}</span>
+      <div class="tx-meta">${escapeHTML(t.category||"")}${!isCredit?" · Funds owner: "+escapeHTML(t.fundOwner||"Unassigned / older debit"):" · Owner: "+escapeHTML(t.person||t.category||"Unassigned")}${t.txid?" · ID: "+escapeHTML(t.txid):""}</div>
+      ${t.notes?`<div class="tx-notes">${escapeHTML(t.notes)}</div>`:""}
+      <div class="row-actions">
+        <details class="action-menu">
+          <summary aria-label="Transaction options">⋮</summary>
+          <div class="menu-pop">
+            <button onclick="editTransaction(${index})">✎ Edit transaction</button>
+            <button class="menu-delete" onclick="deleteTransaction(${index})">Delete transaction</button>
+          </div>
+        </details>
+      </div>
+    </article>`;
+  }).join("");
+}
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".action-menu"))closeMenus();
+});
+loadTransactions();
+document.getElementById("date").value=today();
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Offline support could not be registered yet:", error);
+    });
+  });
+}
+</script>
+\n</body>
+</html>
