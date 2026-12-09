@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1020">
+<title>USDT Khata</title>
+<style>
+:root {
+  --bg:#0B1020; --panel:#151E33; --panel2:#202B49;
+  --gold:#E8C477; --gold2:#FFE0A0; --text:#F7F8FF;
+  --muted:#A6B0CA; --green:#55E0C0; --red:#FF829A; --blue:#6FA8FF;
+  --line:#34415F;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:18px 15px 88px;
+  color:var(--text); font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(ellipse at top left,#30245a 0%,transparent 40%),
+    radial-gradient(ellipse at top right,#123b50 0%,transparent 35%),
+    var(--bg);
+}
+.app{max-width:620px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#FFE3A5,#C99A4D);color:#17130c;
+  font-size:24px;font-weight:bold;box-shadow:0 5px 18px #D3A95535
+}
+h1{font-size:21px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.tag{font-size:10px;color:var(--gold2);border:1px solid #80683c;padding:5px 9px;border-radius:20px}
+
+.hero{
+  background:linear-gradient(135deg,#30275A,#172C4B 55%,#163D43);
+  border:1px solid #66568D;border-radius:22px;padding:20px;
+  box-shadow:0 15px 40px #0007;margin-bottom:14px;
+}
+.eyebrow{font-size:11px;color:#c4cde0;letter-spacing:0.4px}
+.total{font-size:33px;font-weight:750;margin:8px 0 4px;letter-spacing:-1px;overflow-wrap:anywhere}
+.currency{font-size:14px;color:var(--gold2);font-weight:600}
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12)
+}
+.stat-label{font-size:10px;color:#aeb7c6;letter-spacing:0.3px}
+.stat-val{font-size:15px;font-weight:bold;margin-top:3px;color:var(--gold2)}
+
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+.wallet{
+  background:linear-gradient(145deg,#1D2945,#121B2F);
+  border:1px solid #3B4B70;border-radius:16px;padding:14px;min-width:0
+}
+.wallet-name{font-size:12px;color:var(--muted)}
+.wallet-amount{font-size:18px;font-weight:bold;margin-top:8px;overflow-wrap:anywhere}
+.wallet-symbol{color:var(--gold);font-size:15px;margin-right:4px}
+
+/* Bottom Navigation Bar (App-like Pages) */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  background:rgba(14,21,38,0.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:center;padding:8px 10px 12px;
+}
+.nav-inner{
+  width:100%;max-width:620px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px
+}
+.nav-btn{
+  background:transparent;border:0;color:var(--muted);padding:7px 4px;
+  border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:11px;font-weight:bold;transition:0.15s
+}
+.nav-icon{font-size:17px;line-height:1}
+.nav-btn.active{background:var(--panel2);color:var(--gold2)}
+
+/* Payables / Receivables Cards */
+.khata-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+.khata-card{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:18px;padding:16px;
+  box-shadow:0 8px 24px #0003
+}
+.khata-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.khata-title{font-size:15px;font-weight:bold}
+.khata-total-pay{font-size:15px;font-weight:bold;color:var(--red)}
+.khata-total-rec{font-size:15px;font-weight:bold;color:var(--green)}
+.person-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px solid #2A3652;font-size:13px
+}
+.person-row:last-child{border-bottom:0}
+.person-info{min-width:0}
+.person-name{font-weight:bold;color:#dce4f6;overflow-wrap:anywhere}
+.person-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.person-right{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.settle-btn{
+  background:#25314D;color:var(--gold2);border:1px solid #465576;
+  border-radius:8px;padding:6px 10px;font-size:11px;font-weight:bold
+}
+
+/* Analytics */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.metric-box{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:15px;padding:14px
+}
+.bar-row{margin:11px 0}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.bar-track{height:8px;background:#10192C;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+h2{font-size:16px;margin:0}
+.muted{font-size:11px;color:var(--muted)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.primary{
+  background:linear-gradient(135deg,#FFE3A5,#C99A4D);color:#1a160f;
+  border:0;border-radius:12px;padding:12px 16px;font-weight:bold;
+  box-shadow:0 5px 18px #D3A95535
+}
+.secondary{
+  background:#25314D;color:var(--text);border:1px solid #465576;
+  border-radius:11px;padding:10px 13px
+}
+.form-card,.filter-card{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px;
+  box-shadow:0 8px 24px #0003
+}
+.type-switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.type-btn{
+  padding:11px 6px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);font-weight:bold;font-size:13px
+}
+.type-btn.active.credit{background:#123E39;color:#65E7C5;border-color:#286e59}
+.type-btn.active.debit{background:#482638;color:#FF9BAF;border-color:#81404e}
+.type-btn.active.transfer{background:#1B355C;color:#82B4FF;border-color:#35609E}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{
+  background:#1E2A44;border:1px solid #3D4E73;color:#dce4f6;
+  border-radius:16px;padding:4px 10px;font-size:11px
+}
+.chip:active{background:var(--gold);color:#17130c}
+
+.field{margin:12px 0}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+input,select,textarea{
+  width:100%;background:#10192C;color:#fff;border:1px solid #3B4967;
+  border-radius:10px;padding:12px;outline:none;font-size:14px
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-actions{display:flex;gap:9px;margin-top:15px}
+.form-actions button{flex:1}
+.hidden{display:none!important}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.filters input{grid-column:1/-1}
+
+.transaction{
+  background:linear-gradient(145deg,#19243B,#121A2C);
+  border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;
+  box-shadow:0 8px 24px #0003
+}
+.tx-top{display:flex;justify-content:space-between;gap:10px}
+.tx-person{font-size:14px;font-weight:bold;overflow-wrap:anywhere}
+.tx-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5;overflow-wrap:anywhere}
+.tx-amount{font-size:16px;font-weight:bold;white-space:nowrap}
+.credit-text{color:var(--green)}
+.debit-text{color:var(--red)}
+.transfer-text{color:var(--blue)}
+.pill{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  font-size:10px;font-weight:bold;margin-top:8px
+}
+.pill.credit{background:#123E39;color:#65E7C5}
+.pill.debit{background:#482638;color:#FF9BAF}
+.pill.transfer{background:#1B355C;color:#82B4FF}
+.tx-notes{font-size:12px;color:#c0c7d3;margin-top:8px;overflow-wrap:anywhere}
+.row-actions{display:flex;justify-content:flex-end;margin-top:6px}
+.action-menu{position:relative}
+.action-menu summary{
+  list-style:none;cursor:pointer;width:36px;height:32px;display:grid;place-items:center;
+  border:1px solid #465576;border-radius:9px;color:#A6B0CA;background:#25314D;font-size:19px
+}
+.action-menu summary::-webkit-details-marker{display:none}
+.menu-pop{
+  position:absolute;right:0;top:38px;z-index:10;width:185px;padding:6px;
+  background:#202D49;border:1px solid #536486;border-radius:12px;
+  box-shadow:0 10px 30px #0009
+}
+.menu-pop button{
+  display:block;width:100%;padding:11px;text-align:left;background:transparent;
+  border:0;border-radius:8px;color:#f4f5f8;font-size:13px
+}
+.menu-pop .menu-delete{color:#ff9aa5;border-top:1px solid #39465c;border-radius:0 0 8px 8px}
+.empty{text-align:center;color:var(--muted);padding:20px 10px;font-size:13px}
+
+.backup-card{background:linear-gradient(145deg,#19243B,#121A2C);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0 15px}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.backup-help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.footer{text-align:center;color:#7e8aa4;font-size:10px;margin-top:24px;line-height:1.6}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">₮</div>
+    <div><h1>USDT Khata</h1><div class="sub">Personal ledger &amp; cashflow</div></div>
+  </div>
+  <div class="tag">OFFLINE PWA</div>
+</header>
+
+<!-- Persistent Balance Overview -->
+<section class="hero">
+  <div class="eyebrow">TOTAL WALLET BALANCE</div>
+  <div class="total"><span id="total">0.00</span> <span class="currency">USDT</span></div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-label">NET EQUITY (OWNED)</div>
+      <div class="stat-val" id="netEquity">0.00 USDT</div>
+    </div>
+    <div>
+      <div class="stat-label">NET RECEIVABLE / PAYABLE</div>
+      <div class="stat-val" id="netPeople">0.00 USDT</div>
+    </div>
+  </div>
+</section>
+
+<div class="wallets">
+  <div class="wallet">
+    <div class="wallet-name"><span class="wallet-symbol">◈</span> Trust Wallet</div>
+    <div class="wallet-amount"><span id="trust">0.00</span> <span class="muted">USDT</span></div>
+  </div>
+  <div class="wallet">
+    <div class="wallet-name"><span class="wallet-symbol">◈</span> Binance</div>
+    <div class="wallet-amount"><span id="binance">0.00</span> <span class="muted">USDT</span></div>
+  </div>
+</div>
+
+<!-- PAGE 1: NEW TRANSACTION -->
+<div id="pageEntry">
+  <div class="section-head">
+    <div><h2 id="formTitle">New transaction</h2><div class="muted">Record credit, debit, or wallet transfer</div></div>
+    <button class="secondary" id="closeForm" onclick="resetForm()" style="display:none">Cancel</button>
+  </div>
+
+  <section class="form-card" id="formCard">
+    <div class="type-switch">
+      <button class="type-btn active credit" id="creditBtn" onclick="setType('Credit')">＋ Credit</button>
+      <button class="type-btn" id="debitBtn" onclick="setType('Debit')">− Debit</button>
+      <button class="type-btn" id="transferBtn" onclick="setType('Transfer')">⇄ Transfer</button>
+    </div>
+
+    <div class="two" id="standardWalletRow">
+      <div class="field"><label>WALLET</label><select id="wallet"><option>Trust Wallet</option><option>Binance</option></select></div>
+      <div class="field"><label>AMOUNT (USDT)</label><input id="amount" type="number" min="0.000001" step="any" placeholder="0.00"></div>
+    </div>
+
+    <div class="hidden" id="transferFields">
+      <div class="two">
+        <div class="field"><label>FROM WALLET</label><select id="fromWallet" onchange="syncTransferWallets()"><option>Binance</option><option>Trust Wallet</option></select></div>
+        <div class="field"><label>TO WALLET</label><select id="toWallet"><option>Trust Wallet</option><option>Binance</option></select></div>
+      </div>
+      <div class="field"><label>TRANSFER AMOUNT (USDT)</label><input id="transferAmount" type="number" min="0.000001" step="any" placeholder="0.00"></div>
+    </div>
+
+    <div id="nonTransferFields">
+      <div class="field"><label id="categoryLabel">CATEGORY / TYPE</label>
+        <select id="category" onchange="updateFormHints()"></select>
+      </div>
+
+      <div class="field">
+        <label id="personLabel">PARTY / SOURCE NAME</label>
+        <div class="chips" id="personChips"></div>
+        <input id="person" type="text" list="personOptions" placeholder="e.g. Harshad or Personal funds">
+        <datalist id="personOptions"></datalist>
+      </div>
+
+      <div class="field hidden" id="ownerField">
+        <label>FUNDS ACCOUNT / OWNER *</label>
+        <input id="fundOwner" type="text" list="personOptions" placeholder="e.g. Personal funds, or Harshad">
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field"><label>DATE</label><input id="date" type="date"></div>
+      <div class="field"><label>INR RATE (OPTIONAL)</label><input id="inrRate" type="number" step="any" placeholder="e.g. 89.50"></div>
+    </div>
+
+    <div class="two">
+      <div class="field"><label>TRANSACTION ID (OPTIONAL)</label><input id="txid" type="text" placeholder="Reference / Hash"></div>
+      <div class="field"><label>NOTES</label><input id="notes" type="text" placeholder="Short note..."></div>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary" id="saveBtn" onclick="saveTransaction()">Save transaction</button>
+      <button class="secondary" onclick="resetForm()">Clear</button>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 2: TRANSACTION HISTORY -->
+<div id="pageHistory" class="hidden">
+  <div class="section-head">
+    <div><h2>Transaction history</h2><div class="muted" id="count">0 transactions</div></div>
+    <button class="primary" style="padding:8px 12px;font-size:12px" onclick="switchPage('entry')">＋ Add New</button>
+  </div>
+  <section class="filter-card">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search party, category, notes, ID..." oninput="render()">
+      <select id="filterType" onchange="render()">
+        <option value="All">All types</option>
+        <option value="Credit">Credit only</option>
+        <option value="Debit">Debit only</option>
+        <option value="Transfer">Transfers only</option>
+      </select>
+      <select id="filterWallet" onchange="render()">
+        <option value="All">All wallets</option>
+        <option>Trust Wallet</option>
+        <option>Binance</option>
+      </select>
+    </div>
+  </section>
+  <div id="history"></div>
+</div>
+
+<!-- PAGE 3: PAYABLES & RECEIVABLES -->
+<div id="pageLedger" class="hidden">
+  <div class="khata-grid">
+    <section class="khata-card">
+      <div class="khata-head">
+        <div>
+          <div class="khata-title">Payables</div>
+          <div class="muted">Custodial balances &amp; amounts payable</div>
+        </div>
+        <div class="khata-total-pay" id="totalPayables">0.00 USDT</div>
+      </div>
+      <div id="payablesList"></div>
+    </section>
+
+    <section class="khata-card">
+      <div class="khata-head">
+        <div>
+          <div class="khata-title">Receivables</div>
+          <div class="muted">Advances &amp; amounts receivable</div>
+        </div>
+        <div class="khata-total-rec" id="totalReceivables">0.00 USDT</div>
+      </div>
+      <div id="receivablesList"></div>
+    </section>
+  </div>
+</div>
+
+<!-- PAGE 4: ANALYSIS & BACKUP -->
+<div id="pageAnalysis" class="hidden">
+  <div class="analytics-grid">
+    <div class="metric-box">
+      <div class="stat-label">TOTAL INFLOW (CREDITS)</div>
+      <div class="stat-val credit-text" id="statInflow">0.00 USDT</div>
+    </div>
+    <div class="metric-box">
+      <div class="stat-label">TOTAL OUTFLOW (DEBITS)</div>
+      <div class="stat-val debit-text" id="statOutflow">0.00 USDT</div>
+    </div>
+    <div class="metric-box">
+      <div class="stat-label">AVG INR RATE LOGGED</div>
+      <div class="stat-val" id="statAvgRate">—</div>
+    </div>
+    <div class="metric-box">
+      <div class="stat-label">EST. PORTFOLIO VALUE (INR)</div>
+      <div class="stat-val" id="statInrValue">—</div>
+    </div>
+  </div>
+
+  <section class="khata-card">
+    <div class="khata-head">
+      <div><div class="khata-title">Monthly Cashflow</div><div class="muted">Credits vs Debits by month</div></div>
+    </div>
+    <div id="monthlyChart"></div>
+  </section>
+
+  <section class="khata-card">
+    <div class="khata-head">
+      <div><div class="khata-title">Category Breakdown</div><div class="muted">Inflow &amp; outflow distribution</div></div>
+    </div>
+    <div id="categoryChart"></div>
+  </section>
+
+  <div class="backup-card">
+    <div><h2>Data safety &amp; export</h2><div class="muted">Download spreadsheet CSV or full JSON backup</div></div>
+    <div class="backup-actions">
+      <button class="secondary" type="button" onclick="exportBackup()">↓ JSON Backup</button>
+      <button class="secondary" type="button" onclick="exportCSV()">↓ Excel / CSV</button>
+    </div>
+    <div style="margin-top:9px">
+      <button class="secondary" style="width:100%" type="button" onclick="document.getElementById('backupFile').click()">↑ Restore JSON Backup</button>
+    </div>
+    <input id="backupFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+    <div class="backup-help">Records stay 100% locally in your browser storage. Export backups regularly.</div>
+  </div>
+</div>
+
+<div class="footer">USDT KHATA • Offline Personal Ledger</div>
+</div>
+
+<!-- Fixed Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" id="navEntry" onclick="switchPage('entry')">
+      <span class="nav-icon">＋</span><span>New Entry</span>
+    </button>
+    <button class="nav-btn" id="navHistory" onclick="switchPage('history')">
+      <span class="nav-icon">☰</span><span>History</span>
+    </button>
+    <button class="nav-btn" id="navLedger" onclick="switchPage('ledger')">
+      <span class="nav-icon">⇄</span><span>Pay / Rec</span>
+    </button>
+    <button class="nav-btn" id="navAnalysis" onclick="switchPage('analytics')">
+      <span class="nav-icon">◔</span><span>Analysis</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+let transactions = [];
+let currentType = "Credit";
+let editingIndex = -1;
+
+const CREDIT_CATS = ["Custodial / Party", "Receivable Settled", "Payout", "Affiliate commission", "Personal funds", "Business payment", "Other"];
+const DEBIT_CATS = ["Advance / Receivable", "Payable Settled", "Personal use / payment", "Investment", "Other"];
+
+function loadTransactions(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("usdtKhata") || "[]");
+    transactions = Array.isArray(saved) ? saved : [];
+  }catch(e){
+    transactions = [];
+  }
+}
+function persist(){ localStorage.setItem("usdtKhata", JSON.stringify(transactions)); }
+function money(v){ return (Number(v) || 0).toFixed(2); }
+function today(){
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function escapeHTML(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function switchPage(page){
+  const map = {
+    entry: ["pageEntry", "navEntry"],
+    history: ["pageHistory", "navHistory"],
+    ledger: ["pageLedger", "navLedger"],
+    analytics: ["pageAnalysis", "navAnalysis"]
+  };
+  Object.entries(map).forEach(([key, [pageId, navId]]) => {
+    document.getElementById(pageId).classList.toggle("hidden", key !== page);
+    document.getElementById(navId).classList.toggle("active", key === page);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function syncTransferWallets(){
+  const from = document.getElementById("fromWallet").value;
+  document.getElementById("toWallet").value = from === "Binance" ? "Trust Wallet" : "Binance";
+}
+
+function setType(type){
+  currentType = type;
+  document.getElementById("creditBtn").className = "type-btn " + (type==="Credit"?"active credit":"");
+  document.getElementById("debitBtn").className = "type-btn " + (type==="Debit"?"active debit":"");
+  document.getElementById("transferBtn").className = "type-btn " + (type==="Transfer"?"active transfer":"");
+
+  const isTransfer = type === "Transfer";
+  document.getElementById("standardWalletRow").classList.toggle("hidden", isTransfer);
+  document.getElementById("nonTransferFields").classList.toggle("hidden", isTransfer);
+  document.getElementById("transferFields").classList.toggle("hidden", !isTransfer);
+
+  if(!isTransfer){
+    const cats = type === "Credit" ? CREDIT_CATS : DEBIT_CATS;
+    document.getElementById("category").innerHTML = cats.map(c=>`<option>${c}</option>`).join("");
+    updateFormHints();
+  }
+}
+
+function updateFormHints(){
+  const isDebit = currentType === "Debit";
+  document.getElementById("personLabel").innerText = currentType==="Credit" ? "PARTY / SOURCE NAME" : "PARTY / RECIPIENT NAME";
+  document.getElementById("ownerField").classList.toggle("hidden", !isDebit);
+  if(isDebit && !document.getElementById("fundOwner").value){
+    document.getElementById("fundOwner").value = "Personal funds";
+  }
+}
+
+function fillPerson(name){
+  document.getElementById("person").value = name;
+}
+
+function startSettle(partyName, settleType, amount){
+  switchPage("entry");
+  resetForm();
+  setType(settleType);
+  document.getElementById("amount").value = amount.toFixed(2);
+  document.getElementById("person").value = partyName;
+  if(settleType === "Debit"){
+    document.getElementById("category").value = "Payable Settled";
+    document.getElementById("fundOwner").value = partyName;
+  } else {
+    document.getElementById("category").value = "Receivable Settled";
+  }
+  document.getElementById("notes").value = "Settlement — " + partyName;
+}
+
+function resetForm(){
+  editingIndex = -1;
+  document.getElementById("wallet").value = "Trust Wallet";
+  document.getElementById("amount").value = "";
+  document.getElementById("transferAmount").value = "";
+  document.getElementById("person").value = "";
+  document.getElementById("fundOwner").value = "";
+  document.getElementById("notes").value = "";
+  document.getElementById("txid").value = "";
+  document.getElementById("inrRate").value = "";
+  document.getElementById("date").value = today();
+  document.getElementById("formTitle").innerText = "New transaction";
+  document.getElementById("saveBtn").innerText = "Save transaction";
+  document.getElementById("closeForm").style.display = "none";
+  setType("Credit");
+}
+
+function saveTransaction(){
+  let entry;
+  if(currentType === "Transfer"){
+    const amount = Number(document.getElementById("transferAmount").value);
+    const fromW = document.getElementById("fromWallet").value;
+    const toW = document.getElementById("toWallet").value;
+    if(!Number.isFinite(amount) || amount <= 0){ alert("Enter a valid transfer amount."); return; }
+    if(fromW === toW){ alert("From and To wallets must be different."); return; }
+    entry = {
+      type: "Transfer", amount, wallet: fromW, toWallet: toW,
+      category: "Wallet Transfer", person: `${fromW} → ${toW}`, fundOwner: "",
+      inrRate: Number(document.getElementById("inrRate").value) || 0,
+      notes: document.getElementById("notes").value.trim(),
+      date: document.getElementById("date").value || today(),
+      txid: document.getElementById("txid").value.trim()
+    };
+  } else {
+    const amount = Number(document.getElementById("amount").value);
+    if(!Number.isFinite(amount) || amount <= 0){ alert("Enter a valid amount greater than zero."); return; }
+    const fundOwner = document.getElementById("fundOwner").value.trim() || "Personal funds";
+    entry = {
+      type: currentType, amount,
+      wallet: document.getElementById("wallet").value,
+      category: document.getElementById("category").value,
+      person: document.getElementById("person").value.trim(),
+      fundOwner: currentType === "Debit" ? fundOwner : "",
+      inrRate: Number(document.getElementById("inrRate").value) || 0,
+      notes: document.getElementById("notes").value.trim(),
+      date: document.getElementById("date").value || today(),
+      txid: document.getElementById("txid").value.trim()
+    };
+  }
+
+  const wasEditing = editingIndex >= 0;
+  if(wasEditing){ transactions[editingIndex] = entry; }
+  else { transactions.unshift(entry); }
+  persist(); resetForm(); render();
+  switchPage("history");
+}
+
+function editTransaction(index){
+  const t = transactions[index]; if(!t) return;
+  editingIndex = index;
+  switchPage("entry");
+  setType(t.type || "Credit");
+  if(t.type === "Transfer"){
+    document.getElementById("fromWallet").value = t.wallet || "Binance";
+    document.getElementById("toWallet").value = t.toWallet || "Trust Wallet";
+    document.getElementById("transferAmount").value = t.amount;
+  } else {
+    document.getElementById("wallet").value = t.wallet || "Trust Wallet";
+    document.getElementById("amount").value = t.amount;
+    document.getElementById("category").value = t.category || "Other";
+    document.getElementById("person").value = t.person || "";
+    document.getElementById("fundOwner").value = t.fundOwner || "";
+  }
+  document.getElementById("inrRate").value = t.inrRate || "";
+  document.getElementById("notes").value = t.notes || "";
+  document.getElementById("date").value = t.date || today();
+  document.getElementById("txid").value = t.txid || "";
+  document.getElementById("formTitle").innerText = "Edit transaction";
+  document.getElementById("saveBtn").innerText = "Update transaction";
+  document.getElementById("closeForm").style.display = "block";
+  closeMenus();
+}
+
+function deleteTransaction(index){
+  if(!transactions[index]) return;
+  if(!confirm("Delete this transaction permanently?")) return;
+  transactions.splice(index, 1); persist();
+  if(editingIndex === index) resetForm();
+  render();
+}
+
+function closeMenus(){
+  document.querySelectorAll(".action-menu[open]").forEach(m=>m.removeAttribute("open"));
+}
+
+/* Compute Payables & Receivables: Positive = Payable, Negative = Receivable */
+function computePayablesReceivables(){
+  const excludedNames = new Set(["personal funds", "personal", "self", "payout", "affiliate commission", "business payment", "other", ""]);
+  const partyMap = {};
+
+  transactions.forEach(t => {
+    if(t.type === "Transfer") return;
+    const amt = Number(t.amount) || 0;
+    const pName = (t.person || "").trim();
+    const pKey = pName.toLowerCase();
+    const ownerName = (t.fundOwner || "").trim();
+    const ownerKey = ownerName.toLowerCase();
+
+    if(t.type === "Credit"){
+      if(pName && !excludedNames.has(pKey) && !["Payout","Affiliate commission","Personal funds"].includes(t.category)){
+        partyMap[pName] = (partyMap[pName] || 0) + amt;
+      }
+    } else if(t.type === "Debit"){
+      if(ownerName && !excludedNames.has(ownerKey)){
+        partyMap[ownerName] = (partyMap[ownerName] || 0) - amt;
+      } else if(pName && !excludedNames.has(pKey) && ["Advance / Receivable","Payable Settled","Lent to friend","Returned money","Sent to friend"].includes(t.category)){
+        partyMap[pName] = (partyMap[pName] || 0) - amt;
+      }
+    }
+  });
+
+  const payables = [];
+  const receivables = [];
+  Object.entries(partyMap).forEach(([name, bal]) => {
+    if(bal > 0.005) payables.push({ name, amount: bal });
+    else if(bal < -0.005) receivables.push({ name, amount: Math.abs(bal) });
+  });
+  return {
+    payables: payables.sort((a,b)=>b.amount - a.amount),
+    receivables: receivables.sort((a,b)=>b.amount - a.amount)
+  };
+}
+
+function render(){
+  const balances = {"Trust Wallet": 0, "Binance": 0};
+  let totalInflow = 0, totalOutflow = 0, rateSum = 0, rateCount = 0;
+
+  transactions.forEach(t => {
+    const amt = Number(t.amount) || 0;
+    if(t.inrRate > 0){ rateSum += Number(t.inrRate); rateCount++; }
+
+    if(t.type === "Transfer"){
+      if(t.wallet in balances) balances[t.wallet] -= amt;
+      if(t.toWallet in balances) balances[t.toWallet] += amt;
+    } else if(t.type === "Credit"){
+      if(t.wallet in balances) balances[t.wallet] += amt;
+      totalInflow += amt;
+    } else if(t.type === "Debit"){
+      if(t.wallet in balances) balances[t.wallet] -= amt;
+      totalOutflow += amt;
+    }
+  });
+
+  const totalWallet = balances["Trust Wallet"] + balances["Binance"];
+  document.getElementById("total").innerText = money(totalWallet);
+  document.getElementById("trust").innerText = money(balances["Trust Wallet"]);
+  document.getElementById("binance").innerText = money(balances["Binance"]);
+
+  const { payables, receivables } = computePayablesReceivables();
+  const sumPayables = payables.reduce((s,x)=>s+x.amount, 0);
+  const sumReceivables = receivables.reduce((s,x)=>s+x.amount, 0);
+  const netEquity = totalWallet - sumPayables;
+  const netPosition = sumReceivables - sumPayables;
+
+  document.getElementById("netEquity").innerText = money(netEquity) + " USDT";
+  document.getElementById("netPeople").innerText = (netPosition >= 0 ? "+" : "") + money(netPosition) + " USDT";
+  document.getElementById("totalPayables").innerText = money(sumPayables) + " USDT";
+  document.getElementById("totalReceivables").innerText = money(sumReceivables) + " USDT";
+
+  document.getElementById("payablesList").innerHTML = payables.length
+    ? payables.map(p => `<div class="person-row">
+        <div class="person-info"><div class="person-name">${escapeHTML(p.name)}</div><div class="person-sub">Payable balance</div></div>
+        <div class="person-right"><span class="debit-text" style="font-weight:bold">${money(p.amount)}</span>
+        <button class="settle-btn" onclick="startSettle('${escapeHTML(p.name)}','Debit',${p.amount})">Settle</button></div>
+      </div>`).join("")
+    : `<div class="empty">No active payables.</div>`;
+
+  document.getElementById("receivablesList").innerHTML = receivables.length
+    ? receivables.map(p => `<div class="person-row">
+        <div class="person-info"><div class="person-name">${escapeHTML(p.name)}</div><div class="person-sub">Receivable balance</div></div>
+        <div class="person-right"><span class="credit-text" style="font-weight:bold">${money(p.amount)}</span>
+        <button class="settle-btn" onclick="startSettle('${escapeHTML(p.name)}','Credit',${p.amount})">Settle</button></div>
+      </div>`).join("")
+    : `<div class="empty">No active receivables.</div>`;
+
+  const uniqueParties = [...new Set(transactions.map(t=>t.person).filter(p=>p && !p.includes("→")))].slice(0, 8);
+  document.getElementById("personChips").innerHTML = uniqueParties.map(p=>`<button type="button" class="chip" onclick="fillPerson('${escapeHTML(p)}')">${escapeHTML(p)}</button>`).join("");
+  document.getElementById("personOptions").innerHTML = uniqueParties.map(p=>`<option value="${escapeHTML(p)}">`).join("");
+
+  document.getElementById("statInflow").innerText = "+" + money(totalInflow) + " USDT";
+  document.getElementById("statOutflow").innerText = "−" + money(totalOutflow) + " USDT";
+  const avgRate = rateCount ? (rateSum / rateCount) : 0;
+  document.getElementById("statAvgRate").innerText = avgRate ? "₹" + avgRate.toFixed(2) : "—";
+  document.getElementById("statInrValue").innerText = avgRate ? "₹" + Math.round(totalWallet * avgRate).toLocaleString("en-IN") : "—";
+
+  const months = {};
+  transactions.forEach(t => {
+    if(t.type === "Transfer") return;
+    const m = (t.date || "").slice(0,7) || "Unknown";
+    if(!months[m]) months[m] = { in: 0, out: 0 };
+    if(t.type === "Credit") months[m].in += Number(t.amount)||0;
+    else months[m].out += Number(t.amount)||0;
+  });
+  const monthKeys = Object.keys(months).sort().reverse().slice(0,6);
+  const maxMonthVal = Math.max(1, ...monthKeys.map(k => Math.max(months[k].in, months[k].out)));
+  document.getElementById("monthlyChart").innerHTML = monthKeys.length
+    ? monthKeys.map(m => `<div class="bar-row">
+        <div class="bar-top"><span>${m}</span><span><span class="credit-text">+${money(months[m].in)}</span> / <span class="debit-text">−${money(months[m].out)}</span></span></div>
+        <div class="bar-track" style="margin-bottom:4px"><div class="bar-fill" style="width:${(months[m].in/maxMonthVal)*100}%;background:var(--green)"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(months[m].out/maxMonthVal)*100}%;background:var(--red)"></div></div>
+      </div>`).join("")
+    : `<div class="empty">No monthly data yet.</div>`;
+
+  const cats = {};
+  transactions.forEach(t => {
+    if(t.type === "Transfer") return;
+    const key = `${t.type}: ${t.category || "Other"}`;
+    cats[key] = (cats[key] || 0) + (Number(t.amount)||0);
+  });
+  const catEntries = Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const maxCat = Math.max(1, ...catEntries.map(c=>c[1]));
+  document.getElementById("categoryChart").innerHTML = catEntries.length
+    ? catEntries.map(([label, val]) => {
+        const isCred = label.startsWith("Credit");
+        return `<div class="bar-row">
+          <div class="bar-top"><span>${escapeHTML(label)}</span><span>${money(val)} USDT</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(val/maxCat)*100}%;background:${isCred?"var(--green)":"var(--red)"}"></div></div>
+        </div>`;
+      }).join("")
+    : `<div class="empty">No category data yet.</div>`;
+
+  const query = document.getElementById("search").value.toLowerCase();
+  const typeFilter = document.getElementById("filterType").value;
+  const walletFilter = document.getElementById("filterWallet").value;
+
+  const filtered = transactions.map((t,index)=>({t,index})).filter(({t})=>{
+    const hay = [t.person, t.category, t.notes, t.wallet, t.toWallet, t.txid, t.date, t.type, t.fundOwner].join(" ").toLowerCase();
+    const walletMatch = walletFilter === "All" || t.wallet === walletFilter || t.toWallet === walletFilter;
+    return hay.includes(query) && (typeFilter==="All" || t.type===typeFilter) && walletMatch;
+  });
+
+  document.getElementById("count").innerText = filtered.length + (filtered.length===1?" transaction":" transactions");
+  const history = document.getElementById("history");
+  if(!filtered.length){
+    history.innerHTML = `<div class="empty">No transactions found.</div>`;
+    return;
+  }
+
+  history.innerHTML = filtered.map(({t, index}) => {
+    const isCredit = t.type === "Credit";
+    const isTransfer = t.type === "Transfer";
+    const cls = isTransfer ? "transfer" : (isCredit ? "credit" : "debit");
+    const sign = isTransfer ? "⇄ " : (isCredit ? "+" : "−");
+    const walletLine = isTransfer ? `${t.wallet} → ${t.toWallet}` : t.wallet;
+    const inrNote = t.inrRate > 0 ? ` · ₹${(t.amount * t.inrRate).toFixed(0)} (@₹${t.inrRate})` : "";
+
+    return `<article class="transaction">
+      <div class="tx-top">
+        <div>
+          <div class="tx-person">${escapeHTML(t.person || t.category || "Transaction")}</div>
+          <div class="tx-meta">${escapeHTML(walletLine)} · ${escapeHTML(t.date || "")}${inrNote}</div>
+        </div>
+        <div class="tx-amount ${cls}-text">${sign}${money(t.amount)} USDT</div>
+      </div>
+      <span class="pill ${cls}">${escapeHTML(t.type)}</span>
+      <div class="tx-meta">${escapeHTML(t.category || "")}${t.type==="Debit" && t.fundOwner ? " · Funds account: " + escapeHTML(t.fundOwner) : ""}${t.txid ? " · ID: " + escapeHTML(t.txid) : ""}</div>
+      ${t.notes ? `<div class="tx-notes">${escapeHTML(t.notes)}</div>` : ""}
+      <div class="row-actions">
+        <details class="action-menu">
+          <summary aria-label="Options">⋮</summary>
+          <div class="menu-pop">
+            <button onclick="editTransaction(${index})">✎ Edit</button>
+            <button class="menu-delete" onclick="deleteTransaction(${index})">Delete</button>
+          </div>
+        </details>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function exportBackup(){
+  const backup = { app: "USDT Khata", version: 3, exportedAt: new Date().toISOString(), transactions };
+  downloadFile(JSON.stringify(backup, null, 2), "USDT-Khata-Backup-" + today() + ".json", "application/json");
+}
+
+function exportCSV(){
+  const headers = ["Date","Type","Wallet","ToWallet","Amount_USDT","INR_Rate","Category","Party","FundsAccount","TxID","Notes"];
+  const rows = transactions.map(t => [
+    t.date, t.type, t.wallet, t.toWallet||"", t.amount, t.inrRate||"",
+    t.category, t.person, t.fundOwner||"", t.txid||"", t.notes||""
+  ].map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(","));
+  downloadFile([headers.join(","), ...rows].join("
+"), "USDT-Khata-" + today() + ".csv", "text/csv");
+}
+
+function downloadFile(content, filename, type){
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+
+function importBackup(event){
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(String(reader.result||""));
+      const incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.transactions) ? parsed.transactions : null);
+      if(!incoming) throw new Error("Invalid USDT Khata backup file.");
+      if(!confirm("Restore " + incoming.length + " transaction(s)? This replaces current entries.")) return;
+      transactions = incoming;
+      persist(); resetForm(); render();
+      alert("Backup restored successfully.");
+    }catch(err){ alert(err.message || "Could not read backup."); }
+    finally{ event.target.value = ""; }
+  };
+  reader.readAsText(file);
+}
+
+document.addEventListener("click", e => { if(!e.target.closest(".action-menu")) closeMenus(); });
+loadTransactions();
+resetForm();
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
